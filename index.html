@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hibla ng Panitikan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+
+/* SECOND ABOUT BANNER */
+.second-banner{
+margin-top:35px;
+margin-bottom:35px;
+height:300px;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 0 35px rgba(255,215,0,.25);
+}
+
+.second-banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1s ease;
+}
+
+.second-banner:hover img{
+transform:scale(1.08);
+filter:brightness(.7);
+}
+
+/* ===== RESPONSIVE FIX (ADD THIS) ===== */
+html{
+scroll-behavior:smooth;
+}
+
+@media (max-width: 768px){
+
+.hero{
+font-size:40px !important;
+text-align:center;
+}
+
+.banner{
+width:95% !important;
+height:auto !important;
+}
+
+.banner img{
+height:200px !important;
+}
+
+.story-content{
+grid-template-columns:1fr !important;
+}
+
+.grid{
+flex-direction:column !important;
+align-items:center !important;
+}
+
+.navbar{
+width:95% !important;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+}
+
+/* ===== OPTIONAL CLEAN NAV CLICK EFFECT ===== */
+.navbar button{
+transition:0.3s ease;
+}
+
+.navbar button:hover{
+transform:translateY(-3px);
+}
+
+/* ===== BANNER ===== */
+.banner{
+  position: relative;
+  width: 90%;
+  height: 400px;
+  margin: 30px auto; /* space sa kilid ug ubos */
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* ===== BANNER IMAGE ===== */
+.banner img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: 0.5s;
+}
+
+.banner:hover img{
+  transform: scale(1.08);
+  filter: brightness(0.6);
+}
+
+/* ===== BANNER TITLE ===== */
+.banner-text{
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 10px 20px;
+  font-size: 24px;
+  letter-spacing: 2px;
+  border-radius: 8px;
+  z-index: 2;
+}
+
+/* ===== MEMBER BOX ===== */
+.member-box{
+  margin-top: 40px; /* dugangan gamay para dili sikit */
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== PAGE TITLE FLOAT ANIMATION ===== */
+@keyframes floatTitle{
+0%{
+transform:translateY(0);
+opacity:0.85;
+}
+50%{
+transform:translateY(-6px);
+opacity:1;
+}
+100%{
+transform:translateY(0);
+opacity:0.85;
+scroll-behavior:smooth;
+}
+}
+
+/* APPLY ONLY TO PAGE TITLES */
+.page .hero{
+animation:floatTitle 3s ease-in-out infinite;
+}
+
+
+/* IMPORTANT RESET */
+html, body{
+margin:0;
+padding:0;
+width:100%;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* REMOVE CENTER LIMIT */
+.main{
+padding:0;
+margin:0;
+}
+
+
+/* ===== HOME SPACING FIX (FINAL) ===== */
+#home{
+padding: top 90px;   /* space gikan navbar */
+}
+
+/* GAP SA TITLE UG BANNER */
+#home .hero{
+margin-top:20px;
+margin-bottom:10px;
+}
+
+/* BANNER SPACING */
+#home .banner{
+margin-bottom:25px;
+}
+
+/* FULL WIDTH ARTICLE BANNER */
+.banner{
+width:100%;
+height: 350px;         /* 👈 GI-DATAK GAMAY PARA ARTICLE STYLE */
+position:relative;
+margin:0;
+overflow:hidden;
+}
+
+/* IMAGE */
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.55) contrast(1.1);
+}
+
+/* TEXT */
+.banner-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:gold;
+font-size:28px;
+font-family:Cinzel;
+text-shadow:0 0 20px black;
+letter-spacing:2px;
+text-align:center;
+}
+
+/* optional smooth zoom */
+.banner img{
+transition:transform .6s ease;
+}
+
+.banner:hover img{
+transform:scale(1.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:
+linear-gradient(rgba(10,5,0,0.90),rgba(0,0,0,0.96)),
+url('https://images.unsplash.com/photo-1512820790803-83ca734da794');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== FLOATING LIGHTS ===== */
+
+.light{
+position:fixed;
+border-radius:50%;
+filter:blur(70px);
+z-index:-1;
+animation:float 8s infinite alternate;
+}
+
+.light1{
+width:260px;
+height:260px;
+background:rgba(255,215,0,.18);
+top:5%;
+left:5%;
+}
+
+.light2{
+width:300px;
+height:300px;
+background:rgba(255,255,255,.08);
+bottom:10%;
+right:5%;
+animation-delay:2s;
+}
+
+.light3{
+width:220px;
+height:220px;
+background:rgba(255,215,0,.12);
+top:50%;
+left:40%;
+animation-delay:4s;
+}
+
+@keyframes float{
+from{
+transform:translateY(0) translateX(0);
+}
+to{
+transform:translateY(-40px) translateX(20px);
+}
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:12px;
+padding:12px 16px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,215,0,.25);
+border-radius:60px;
+z-index:999;
+box-shadow:0 0 30px rgba(255,215,0,.15);
+}
+
+.navbar button{
+border:none;
+background:transparent;
+color:white;
+padding:12px 20px;
+border-radius:40px;
+cursor:pointer;
+transition:.4s;
+font-weight:500;
+font-size:14px;
+}
+
+.navbar button:hover{
+background:gold;
+color:black;
+transform:translateY(-3px) scale(1.08);
+box-shadow:0 0 20px gold;
+}
+
+.navbar button.active{
+background:gold;
+color:black;
+box-shadow:0 0 25px gold;
+}
+
+/* ===== MAIN ===== */
+
+.main{
+padding:130px 20px;
+text-align:center;
+}
+
+.page{
+display:none;
+animation:fade .7s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ===== HERO ===== */
+
+.hero{
+font-size:75px;
+font-family:Cinzel;
+color:gold;
+text-shadow:
+0 0 10px gold,
+0 0 25px gold,
+0 0 45px rgba(255,215,0,.8);
+animation:glow 2s infinite alternate;
+margin-bottom:20px;
+}
+
+@keyframes glow{
+from{
+text-shadow:
+0 0 10px gold,
+0 0 20px gold;
+}
+to{
+text-shadow:
+0 0 20px gold,
+0 0 50px gold;
+}
+}
+
+.subtitle{
+font-size:20px;
+opacity:.85;
+margin-bottom:35px;
+}
+
+/* ===== GLASS BOX ===== */
+
+.glass{
+max-width:1050px;
+margin:30px auto;
+padding:35px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(14px);
+border-radius:30px;
+border:1px solid rgba(255,215,0,.25);
+box-shadow:
+0 0 30px rgba(255,215,0,.08);
+position:relative;
+overflow:hidden;
+transition:.5s;
+line-height:1.9;
+}
+
+.glass::before{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(255,215,0,.08);
+border-radius:50%;
+top:-120px;
+right:-120px;
+filter:blur(20px);
+}
+
+.glass:hover{
+transform:translateY(-8px) scale(1.01);
+box-shadow:
+0 0 40px rgba(255,215,0,.3);
+}
+
+/* ===== ABOUT CARDS ===== */
+
+.grid{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+}
+
+.card{
+width:230px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,215,0,.2);
+backdrop-filter:blur(12px);
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:150px;
+height:150px;
+background:rgba(255,215,0,.08);
+border-radius:50%;
+top:-50px;
+right:-50px;
+}
+
+.card:hover{
+transform:translateY(-10px) rotate(1deg);
+box-shadow:
+0 0 30px gold;
+}
+
+.card h3{
+color:gold;
+margin-bottom:10px;
+font-size:22px;
+}
+
+/* ===== STORIES ===== */
+
+.story{
+position:relative;
+max-width:1050px;
+margin:45px auto;
+padding:40px;
+border-radius:35px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,215,0,.2);
+backdrop-filter:blur(14px);
+overflow:hidden;
+transition:.5s;
+}
+
+.story:hover{
+transform:translateY(-10px);
+box-shadow:
+0 0 35px gold;
+}
+
+.story-glow{
+position:absolute;
+width:350px;
+height:350px;
+background:rgba(255,215,0,.08);
+border-radius:50%;
+top:-120px;
+right:-120px;
+filter:blur(30px);
+animation:pulse 5s infinite alternate;
+}
+
+@keyframes pulse{
+from{
+transform:scale(1);
+opacity:.4;
+}
+to{
+transform:scale(1.3);
+opacity:1;
+}
+}
+
+.story-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.story-title h2{
+font-family:Cinzel;
+font-size:40px;
+color:gold;
+text-shadow:0 0 15px gold;
+}
+
+.genre{
+padding:10px 18px;
+background:gold;
+color:black;
+border-radius:50px;
+font-weight:bold;
+box-shadow:0 0 20px gold;
+}
+
+.story-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.story-content p{
+padding:20px;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,215,0,.15);
+line-height:1.9;
+transition:.4s;
+text-align:left;
+}
+
+.story-content p:hover{
+background:rgba(255,215,0,.08);
+transform:scale(1.03);
+}
+
+.label{
+color:gold;
+font-weight:bold;
+font-size:17px;
+}
+
+/* ===== MEDIA ===== */
+
+iframe{
+width:90%;
+height:450px;
+border:none;
+border-radius:30px;
+margin-top:20px;
+box-shadow:
+0 0 30px rgba(255,215,0,.3);
+}
+
+.gallery{
+margin-top:40px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.gallery img{
+width:320px;
+height:220px;
+object-fit:cover;
+border-radius:25px;
+transition:.5s;
+border:2px solid rgba(255,215,0,.2);
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+box-shadow:
+0 0 35px gold;
+}
+
+/* ===== FOOTER ===== */
+
+.footer{
+margin-top:60px;
+font-size:15px;
+opacity:.75;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.hero{
+font-size:45px;
+}
+
+.navbar{
+width:95%;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.story-content{
+grid-template-columns:1fr;
+}
+
+.story-title{
+flex-direction:column;
+gap:15px;
+}
+
+.story-title h2{
+font-size:28px;
+text-align:center;
+}
+
+iframe{
+height:250px;
+width:100%;
+}
+
+.gallery img{
+width:95%;
+}
+
+}
+
+/* ===== FINAL POLISH UPGRADE PACK ===== */
+
+/* smoother feel overall */
+html{
+  scroll-behavior:smooth;
+}
+
+/* better page fade-in */
+.page{
+  animation:pageFade 0.8s ease;
+}
+
+@keyframes pageFade{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* upgraded hover effect (cards, glass, stories) */
+.card,
+.story,
+.glass{
+  transition:0.4s ease;
+}
+
+.card:hover,
+.story:hover,
+.glass:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 0 45px rgba(255,215,0,0.35);
+}
+
+/* hero glow upgrade (more cinematic) */
+.hero{
+  text-shadow:
+    0 0 10px gold,
+    0 0 25px gold,
+    0 0 50px rgba(255,215,0,0.7);
+}
+
+/* banner smoother zoom */
+.banner img{
+  transition:transform 1s ease, filter 0.6s ease;
+}
+
+.banner:hover img{
+  transform:scale(1.12);
+  filter:brightness(0.6);
+}
+
+/* gallery upgrade look */
+.gallery img{
+  transition:0.5s ease;
+  filter:brightness(0.9);
+}
+
+.gallery img:hover{
+  transform:scale(1.08) rotate(1deg);
+  filter:brightness(1.15) contrast(1.1);
+}
+
+/* floating lights smoother movement */
+.light{
+  animation:floatGlow 12s ease-in-out infinite;
+}
+
+@keyframes floatGlow{
+  0%{
+    transform:translateY(0) translateX(0);
+  }
+  50%{
+    transform:translateY(-35px) translateX(15px);
+  }
+  100%{
+    transform:translateY(0) translateX(0);
+  }
+}
+
+/* navbar smoother interaction */
+.navbar button{
+  transition:0.3s ease;
+}
+
+.navbar button:hover{
+  transform:translateY(-4px) scale(1.08);
+}
+
+/* story text readability upgrade */
+.story-content p{
+  transition:0.4s ease;
+}
+
+.story-content p:hover{
+  background:rgba(255,215,0,0.1);
+  transform:scale(1.02);
+
+}
+
+/* Footer */
+footer{
+  margin-top:100px;
+  padding:35px;
+  text-align:center;
+  font-weight:600;
+  background:linear-gradient(90deg,#a855f7,#ec4899);
+  color:white;
+  font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LIGHTS -->
+<div class="light light1"></div>
+<div class="light light2"></div>
+<div class="light light3"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<button class="active" onclick="showPage('home')">Tahanan</button>
+<button onclick="showPage('about')">Tungkol</button>
+<button onclick="showPage('works')">Panitikan</button>
+<button onclick="showPage('media')">Midya</button>
+<button onclick="showPage('refs')">Sanggunian</button>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<h1 class="hero">HIBLA NG PANITIKAN</h1>
+
+<div class="banner">
+  <img src="223.jpg" alt="Panitikan Banner">
+</div>
+
+
+<p class="subtitle">
+Paglalakbay sa kagandahan ng Panitikang Pilipino
+</p>
+
+<div class="glass">
+
+Ang Panitikang Pilipino ay sumasalamin sa kasaysayan, kultura, tradisyon, at damdamin ng mga Pilipino. Ito ay nagsisilbing boses ng ating bayan mula noon hanggang ngayon. Sa pamamagitan ng mga epiko, alamat, tula, at iba pang akdang pampanitikan, mas nauunawaan natin ang kahalagahan ng ating pagkakakilanlan bilang Pilipino. Ang website na ito ay ginawa upang ipakita ang kagandahan ng panitikang Pilipino gamit ang malikhaing disenyo at teknolohiya.
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+
+<h1 class="hero">TUNGKOL SA PANGKAT</h1>
+
+<div class="banner">
+<img src="111.jpg.png">
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>CABIDO, MIKYLA JANE</h3>
+Researcher
+</div>
+
+<div class="card">
+<h3>RAMAS, MELODY MITZ</h3>
+Writer
+</div>
+
+<div class="card">
+<h3>INOC, KRISTINE JOY</h3>
+Writer
+</div>
+
+<div class="card">
+<h3>IROC, DANIELLA ASHLEY</h3>
+Editor
+</div>
+
+<!-- SECOND BANNER -->
+<div class="banner second-banner">
+<img src="58.jpg" alt="Group Members">
+</div>
+
+<!-- EXTRA MEMBERS -->
+<div class="grid">
+
+<div class="card">
+<h3>FUENTES, ATASHA JEAN</h3>
+Editor
+</div>
+
+<div class="card">
+<h3>TEOFILO, FAINAH ALOJAH</h3>
+Presenter
+</div>
+
+<div class="card">
+<h3>SAGANG, ELAIZA</h3>
+Presenter
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LITERATURE -->
+<div id="works" class="page">
+
+<h1 class="hero">MGA AKDANG PAMPANITIKAN</h1>
+
+<div class="banner">
+<img src="91.jpg">
+</div>
+
+<!-- STORY 1 -->
+<div class="story">
+
+<div class="story-glow"></div>
+
+<div class="story-title">
+<h2>🌙 BIAG NI LAM-ANG</h2>
+<div class="genre">EPIKO</div>
+</div>
+
+<div class="story-content">
+
+<p>
+<span class="label"> MAY-AKDA:</span><br>
+Panitikang Ilokano
+</p>
+
+<p>
+<span class="label"> BUOD:</span><br>
+Ang Biag ni Lam-ang ay isang epikong Ilokano tungkol sa bayaning si Lam-ang na nagtataglay ng pambihirang lakas at kakayahan mula pa lamang sa kanyang pagsilang. Sa murang edad ay naglakbay siya upang hanapin ang kanyang ama na pinatay ng mga kaaway. Dahil sa kanyang tapang at lakas, matagumpay niyang naipaghiganti ang kanyang ama at nakilala bilang isang dakilang bayani.
+</p>
+
+<p>
+<span class="label"> TEMA:</span><br>
+Kabayanihan, pagmamahal, at katapangan.
+</p>
+
+<p>
+<span class="label"> ARAL:</span><br>
+Ang tunay na lakas ay hindi lamang nasusukat sa kapangyarihan kundi sa mabuting layunin at pagtulong sa kapwa.
+</p>
+
+<p>
+<span class="label"> REPLEKSIYON:</span><br>
+Natutunan namin na ang pagiging matapang ay mahalaga lalo na sa pagharap sa mga pagsubok sa buhay. Dapat ding gamitin ang talento at kakayahan para sa mabuting layunin.
+</p>
+
+</div>
+
+</div>
+
+<!-- STORY 2 -->
+<div class="story">
+
+<div class="story-glow"></div>
+
+<div class="story-title">
+<h2>🍍 ALAMAT NG PINYA</h2>
+<div class="genre">ALAMAT</div>
+</div>
+
+<div class="story-content">
+
+<p>
+<span class="label"> MAY-AKDA:</span><br>
+Jose Villa Panganiban
+</p>
+
+<p>
+<span class="label"> BUOD:</span><br>
+Ang Alamat ng Pinya ay kuwento ng batang si Pinang na tamad at laging umaasa sa kanyang ina. Hindi siya marunong gumawa ng gawaing bahay at madalas ay hindi sumusunod sa utos. Isang araw ay nawala siya at kalaunan ay may tumubong halaman na may maraming mata na tinawag na pinya bilang paalala sa kanyang katamaran.
+</p>
+
+<p>
+<span class="label"> TEMA:</span><br>
+Kasipagan, disiplina, at pagsunod sa magulang.
+</p>
+
+<p>
+<span class="label"> ARAL:</span><br>
+Mahalagang maging masipag at marunong sumunod sa ating mga magulang dahil ginagawa nila ang lahat para sa atin.
+</p>
+
+<p>
+<span class="label"> REPLEKSIYON:</span><br>
+Napagtanto namin na hindi dapat abusuhin ang pagmamahal at pag-aaruga ng ating pamilya. Mahalaga ring matutong tumulong sa bahay at maging responsable.
+</p>
+
+</div>
+
+</div>
+
+<!-- STORY 3 -->
+<div class="story">
+
+<div class="story-glow"></div>
+
+<div class="story-title">
+<h2>📜 SA AKING MGA KABATA</h2>
+<div class="genre">TULA</div>
+</div>
+
+<div class="story-content">
+
+<p>
+<span class="label"> MAY-AKDA:</span><br>
+Dr. Jose Rizal
+</p>
+
+<p>
+<span class="label"> BUOD:</span><br>
+Ang “Sa Aking Mga Kabata” ay isang tula ni Dr. Jose Rizal na nagpapahayag ng kahalagahan ng pagmamahal sa sariling wika. Ipinapakita rito na ang taong marunong magmahal sa kanyang sariling wika ay may pagmamahal din sa kanyang bayan at kultura.
+</p>
+
+<p>
+<span class="label"> TEMA:</span><br>
+Pagmamahal sa bayan at wikang Filipino.
+</p>
+
+<p>
+<span class="label"> ARAL:</span><br>
+Dapat nating ipagmalaki, gamitin, at pahalagahan ang sariling wika dahil ito ay bahagi ng ating pagkatao bilang Pilipino.
+</p>
+
+<p>
+<span class="label"> REPLEKSIYON:</span><br>
+Natutunan namin na mahalagang gamitin at mahalin ang wikang Filipino sapagkat ito ay simbolo ng ating kultura, kasaysayan, at pagkakaisa bilang isang bansa.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MEDIA -->
+<div id="media" class="page">
+
+<h1 class="hero">MULTIMIDYA</h1>
+
+<div class="banner">
+<img src="100.jpg">
+</div>
+
+<div class="gallery">
+
+<img src="1.jpg">
+
+<img src="3.jpg">
+
+<img src="2.jpg">
+
+<!-- VIDEO 1 -->
+<a href="https://www.youtube.com/watch?v=ZbD3CzGFX8E">
+  <img src="https://img.youtube.com/vi/ZbD3CzGFX8E/hqdefault.jpg" width="560">
+</a>
+
+<br><br>
+
+<!-- VIDEO 2 -->
+<a href="https://www.youtube.com/watch?v=XeQwBo_c-LY">
+  <img src="https://img.youtube.com/vi/XeQwBo_c-LY/hqdefault.jpg" width="560">
+</a>
+
+<br><br>
+
+<!-- VIDEO 3 -->
+<a href="https://www.youtube.com/watch?v=rEV0xSkFHKo">
+  <img src="https://img.youtube.com/vi/rEV0xSkFHKo/hqdefault.jpg" width="560">
+</a>
+
+</div>
+
+</div>
+
+<!-- REFERENCES -->
+<div id="refs" class="page">
+
+<h1 class="hero">SANGGUNIAN</h1>
+
+<div class="banner">
+<img src="19.jpg">
+</div>
+
+<div class="glass">
+
+<h2>Sanggunian</h2>
+
+<p>
+TagalogLang. (n.d.). Alamat ng Pinya.<br>
+<a href="https://www.tagaloglang.com/alamat-ng-pinya/" target="_blank">
+https://www.tagaloglang.com/alamat-ng-pinya/
+</a>
+</p>
+
+<p>
+Wikipedia contributors. (n.d.). Biag ni Lam-ang.<br>
+<a href="https://en.wikipedia.org/wiki/Biag_ni_Lam-ang" target="_blank">
+https://en.wikipedia.org/wiki/Biag_ni_Lam-ang
+</a>
+</p>
+
+<p>
+National Commission for Culture and the Arts (NCCA). (n.d.). Lam-ang Epic.<br>
+<a href="https://philippineculturaleducation.com.ph/" target="_blank">
+https://philippineculturaleducation.com.ph/
+</a>
+</p>
+
+<p>
+Wikipedia contributors. (n.d.). Sa Aking Mga Kabata.<br>
+<a href="https://tl.wikipedia.org/wiki/Sa_Aking_Mga_Kabata" target="_blank">
+https://tl.wikipedia.org/wiki/Sa_Aking_Mga_Kabata
+</a>
+</p>
+
+<h2>YouTube References</h2>
+
+<p>
+<a href="https://www.youtube.com/watch?v=XeQwBo_c-LY" target="_blank">
+https://www.youtube.com/watch?v=XeQwBo_c-LY
+</a>
+</p>
+
+<p>
+<a href="https://www.youtube.com/watch?v=rEV0xSkFHKo" target="_blank">
+https://www.youtube.com/watch?v=rEV0xSkFHKo
+</a>
+</p>
+
+<p>
+<a href="https://www.youtube.com/watch?v=ZbD3CzGFX8E" target="_blank">
+https://www.youtube.com/watch?v=ZbD3CzGFX8E
+</a>
+</p>
+
+<!-- FOOTER -->
+<div class="footer">
+
+<h2 id="footerTitle">
+❝ Ang Panitikan ay Kaluluwa ng Bayan ❞
+</h2>
+
+<p id="footerText">
+Sa bawat kwento ay nabubuhay ang kulturang Pilipino.
+</p>
+
+<div class="footer-line"></div>
+
+</div>
+
+
+<script>
+
+function showPage(id){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+let buttons=document.querySelectorAll(".navbar button");
+
+buttons.forEach(btn=>{
+btn.classList.remove("active");
+});
+
+event.target.classList.add("active");
+
+}
+
+</script>
+
+
+</body>
+</html>
